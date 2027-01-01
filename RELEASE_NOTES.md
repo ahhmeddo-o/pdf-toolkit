@@ -1,6 +1,6 @@
-# PDF Toolkit 1.0.0 - Windows x64
+# PDF Toolkit 1.0.0 - Windows x64 and Linux x64
 
-A fast, fully offline PDF toolkit for Windows with an Arabic (RTL) interface and English one click away. Built with Rust, Freya (Skia), and PDFium.
+A fast, fully offline PDF toolkit for Windows and Linux with an Arabic (RTL) interface and English one click away. Built with Rust, Freya (Skia), and PDFium.
 
 ![PDF Toolkit - Merge screen](https://raw.githubusercontent.com/ahhmeddo-o/pdf/main/screenshots/01-merge-ar.png)
 
@@ -12,20 +12,33 @@ A fast, fully offline PDF toolkit for Windows with an Arabic (RTL) interface and
 - **Arabic first** - full RTL layout, bundled Cairo font, Arabic file names, and instant English switching.
 - **Scan enhancement** - auto-crop, deskew, contrast, grayscale, and black-and-white modes with preview.
 - **Real page thumbnails** rendered offline by PDFium.
+- **Native packages** for Windows x64 and Linux x86_64 with no installer and no runtime downloads.
 
 ## Download
 
-Download `PDF-Toolkit-1.0.0-windows-x64.zip`, extract it, and run `pdf-toolkit.exe`. Keep the `pdfium` folder next to the executable.
+**Windows 10/11 (64-bit):** Download `PDF-Toolkit-1.0.0-windows-x64.zip`, extract it, and run `pdf-toolkit.exe`. Keep the `pdfium` folder next to the executable. No WebView2, no .NET, no internet connection needed.
 
-**Requirements:** Windows 10/11 64-bit. No installer, no WebView2, no .NET, no internet connection needed.
+**Linux (x86_64):** Download `PDF-Toolkit-1.0.0-linux-x64.tar.gz`, extract it, and run `./pdf-toolkit`. Keep the `pdfium` folder next to the executable. Requires glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+, and compatible distributions) and an X11 or Wayland desktop session with OpenGL support. Native file dialogs use XDG Desktop Portal with `libdbus-1.so.3` (standard on most desktop distributions; `zenity` is used as a fallback if the portal is unavailable). No installer or internet connection needed.
 
-## What's inside the ZIP
+## What's inside the Windows ZIP
 
 ```text
 PDF-Toolkit-1.0.0/
 ├── pdf-toolkit.exe
 ├── pdfium/
 │   └── pdfium.dll
+├── README.txt
+├── LICENSE
+└── THIRD_PARTY_LICENSES.txt
+```
+
+## What's inside the Linux tarball
+
+```text
+PDF-Toolkit-1.0.0-linux-x64/
+├── pdf-toolkit
+├── pdfium/
+│   └── libpdfium.so
 ├── README.txt
 ├── LICENSE
 └── THIRD_PARTY_LICENSES.txt
@@ -51,20 +64,24 @@ PDF-Toolkit-1.0.0/
 
 ## Verification
 
-- `cargo fmt --check` - passed
-- `cargo clippy --all-targets -- -D warnings` - passed
-- `cargo test --workspace` - 149 passed, 0 failed, 2 ignored
-- Packaged executable extracted to a clean folder and smoke-tested: the window opens and PDFium page thumbnails render from the bundled `pdfium\pdfium.dll`.
+- `cargo fmt --check` - passed on Windows locally and on Linux CI.
+- `cargo clippy --all-targets -- -D warnings` - passed on Windows locally and on Linux CI.
+- `cargo test --workspace` - 296 passed, 0 failed, 3 ignored on both Windows locally and Linux CI, including live PDFium rendering with the bundled `libpdfium.so` on Linux.
+- Linux CI built the release binary and launched it under Xvfb (software OpenGL) for 15 seconds to confirm the window stays open; the packaged tarball was verified and downloaded.
+- Windows release build succeeded locally; the packaged Windows executable was previously smoke-tested from a clean folder with PDFium thumbnails loading from `pdfium\pdfium.dll`.
 
 ## Checksums
 
 - `PDF-Toolkit-1.0.0-windows-x64.zip` (17,656,243 bytes)
   - SHA-256: `e4b7816ec3236143a664bd57e5cb03d92fc06a5e6b9d12cb90902bf00387848d`
+- `PDF-Toolkit-1.0.0-linux-x64.tar.gz` (19,426,274 bytes)
+  - SHA-256: `a517f6d121851b92ffcdfda7803e03573187413e70ac5f493b7ac92686aa2188`
 
 ## Notes
 
-- The application is not code-signed yet, so Windows SmartScreen may show a warning the first time it runs. Choose **More info -> Run anyway** if you trust the source.
-- On first launch, Windows may take a few seconds to scan the new executable.
+- The application is not code-signed on either platform. Windows SmartScreen may show a warning the first time it runs; choose **More info -> Run anyway** if you trust the source. On first launch, Windows may take a few seconds to scan the new executable. On Linux, allow the unsigned binary only if you downloaded it from this release page.
+- On Linux, "System" appearance reads GNOME's `color-scheme` preference (or the `GTK_THEME` environment variable) and otherwise falls back to light. Light and Dark can always be selected manually in Settings.
+- Linux preferences are stored in `$XDG_CONFIG_HOME/PDF Toolkit/native/settings.txt` (`~/.config/PDF Toolkit/native/settings.txt` by default).
 
 ## License
 
