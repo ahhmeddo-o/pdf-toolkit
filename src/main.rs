@@ -1,6 +1,9 @@
 //! Native PDF Toolkit desktop app built with Freya (Skia) and Rust. PDF
 //! inspection, merging, splitting, and file dialogs run fully offline.
 
+// Release builds use the Windows GUI subsystem so no console window appears.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 mod compress;
 mod i18n;
 mod images;

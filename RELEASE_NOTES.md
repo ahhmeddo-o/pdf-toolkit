@@ -72,8 +72,8 @@ PDF-Toolkit-1.0.0-linux-x64/
 
 ## Checksums
 
-- `PDF-Toolkit-1.0.0-windows-x64.zip` (17,653,851 bytes)
-  - SHA-256: `1846e765eaabe96b504decd2940fad9a0c1e73036e8f57d274c642ee60d5fb9a`
+- `PDF-Toolkit-1.0.0-windows-x64.zip` (17,654,323 bytes)
+  - SHA-256: `94eee6017b7980f8a9627ef45b625a3230362d98ef8eefca35848bc210840487`
 - `PDF-Toolkit-1.0.0-linux-x64.tar.gz` (19,432,759 bytes)
   - SHA-256: `875c2296f87b0bdbd4443c2cd059461dc3a07264ac4b12fe7f43c0b752f5bc01`
 
