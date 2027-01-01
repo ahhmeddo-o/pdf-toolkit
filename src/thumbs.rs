@@ -38,25 +38,27 @@ const MAX_DECODED_THUMBS: usize = 240;
 static ENGINE: OnceLock<Result<PdfiumEngine, String>> = OnceLock::new();
 
 /// Folders that may hold the bundled PDFium library (`pdfium.dll` on Windows,
-/// `libpdfium.so` on Linux), most specific first: the source tree next to this
-/// crate, then beside the executable.
+/// `libpdfium.so` on Linux), most specific first: beside the executable and in
+/// nearby source-tree ancestors. Kept path-independent so the release binary
+/// never embeds a build machine's folder names.
 fn library_candidates() -> Vec<PathBuf> {
     let mut candidates: Vec<PathBuf> = Vec::new();
-    let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources");
-    if cfg!(target_os = "linux") {
-        candidates.push(resources.join("pdfium-linux-x64"));
-    }
-    candidates.push(resources.join("pdfium"));
     if let Ok(exe) = std::env::current_exe() {
         if let Some(exe_dir) = exe.parent() {
             candidates.push(exe_dir.join("pdfium"));
             candidates.push(exe_dir.join("resources").join("pdfium"));
+            if cfg!(target_os = "linux") {
+                candidates.push(exe_dir.join("resources").join("pdfium-linux-x64"));
+            }
             let mut cursor = Some(exe_dir);
             for _ in 0..5 {
                 let Some(dir) = cursor else {
                     break;
                 };
                 candidates.push(dir.join("resources").join("pdfium"));
+                if cfg!(target_os = "linux") {
+                    candidates.push(dir.join("resources").join("pdfium-linux-x64"));
+                }
                 cursor = dir.parent();
             }
         }

@@ -149,6 +149,10 @@ pdf-toolkit/
   crashing.
 - Never run the same job concurrently on one screen; ignore/disable duplicate
   starts and always release cancellation state when done.
+- Release binaries must not embed local build-machine paths. Avoid runtime
+  `env!("CARGO_MANIFEST_DIR")` lookups in shipped code, build packages with
+  `--remap-path-prefix`, and scan the executable for usernames, `OneDrive`,
+  `Users\`, `.cargo`, and `.rustup` before uploading an asset.
 - The app is portable: no installer, no registry writes, no admin rights.
   Preferences live only in `%APPDATA%\PDF Toolkit\native\settings.txt` on Windows
   and `$XDG_CONFIG_HOME/PDF Toolkit/native/settings.txt` (usually

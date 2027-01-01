@@ -68,12 +68,12 @@ PDF-Toolkit-1.0.0-linux-x64/
 - `cargo clippy --all-targets -- -D warnings` - passed on Windows locally and on Linux CI.
 - `cargo test --workspace` - 296 passed, 0 failed, 3 ignored on both Windows locally and Linux CI, including live PDFium rendering with the bundled `libpdfium.so` on Linux.
 - Linux CI built the release binary and launched it under Xvfb (software OpenGL) for 15 seconds to confirm the window stays open; the packaged tarball was verified and downloaded.
-- Windows release build succeeded locally; the packaged Windows executable was previously smoke-tested from a clean folder with PDFium thumbnails loading from `pdfium\pdfium.dll`.
+- Windows release build succeeded locally with build-machine paths remapped; the rebuilt executable was smoke-tested from a clean extracted folder with PDFium thumbnails loading from `pdfium\pdfium.dll`.
 
 ## Checksums
 
-- `PDF-Toolkit-1.0.0-windows-x64.zip` (17,656,243 bytes)
-  - SHA-256: `e4b7816ec3236143a664bd57e5cb03d92fc06a5e6b9d12cb90902bf00387848d`
+- `PDF-Toolkit-1.0.0-windows-x64.zip` (17,654,282 bytes)
+  - SHA-256: `e824e1aa389804c8f426815d6cec86e15b88543b33c460ee081b770456c4f270`
 - `PDF-Toolkit-1.0.0-linux-x64.tar.gz` (19,426,274 bytes)
   - SHA-256: `a517f6d121851b92ffcdfda7803e03573187413e70ac5f493b7ac92686aa2188`
 
