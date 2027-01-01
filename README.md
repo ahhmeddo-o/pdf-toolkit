@@ -2,7 +2,7 @@
 
 # PDF Toolkit
 
-**أداة PDF مكتبية سريعة تعمل دون اتصال بالإنترنت، بواجهة عربية أولاً وإنجليزية بضغطة واحدة.**
+**أداة PDF مكتبية سريعة تعمل دون اتصال بالإنترنت على Windows وLinux، بواجهة عربية أولاً وإنجليزية بضغطة واحدة.**
 
 ![PDF Toolkit - شاشة الدمج](screenshots/01-merge-ar.png)
 
@@ -32,10 +32,12 @@
 ## التحميل
 
 1. افتح [أحدث إصدار](https://github.com/ahhmeddo-o/pdf/releases/latest).
-2. حمّل الملف `PDF-Toolkit-1.0.0-windows-x64.zip`.
-3. فك الضغط في أي مجلد ثم شغّل `pdf-toolkit.exe`.
+2. اختر الحزمة المناسبة لنظامك:
+   - **Windows 10/11 (64-bit):** `PDF-Toolkit-1.0.0-windows-x64.zip` — فك الضغط ثم شغّل `pdf-toolkit.exe`.
+   - **Linux (x86_64):** `PDF-Toolkit-1.0.0-linux-x64.tar.gz` — فك الضغط ثم شغّل `./pdf-toolkit`.
+3. أبقِ مجلد `pdfium` بجانب الملف التنفيذي.
 
-الحزمة لا تحتاج تثبيتاً. تحتوي على:
+الحزم لا تحتاج تثبيتاً. تحتوي حزمة Windows على:
 
 ```text
 PDF-Toolkit-1.0.0/
@@ -47,9 +49,23 @@ PDF-Toolkit-1.0.0/
 └── THIRD_PARTY_LICENSES.txt
 ```
 
-> **ملاحظة:** لا يُشغَّل التطبيق دون مجلد `pdfium` بجانبه، لأنه يستخدم `pdfium.dll` لرسم مصغّرات الصفحات ومعاينات PDF.
+وتحتوي حزمة Linux على:
 
-**المتطلبات:** Windows 10 أو 11 (64-bit). لا يحتاج WebView2 ولا .NET ولا اتصالاً بالإنترنت.
+```text
+PDF-Toolkit-1.0.0-linux-x64/
+├── pdf-toolkit
+├── pdfium/
+│   └── libpdfium.so
+├── README.txt
+├── LICENSE
+└── THIRD_PARTY_LICENSES.txt
+```
+
+> **ملاحظة:** لا يعمل التطبيق دون مجلد `pdfium` بجانبه، لأنه يستخدم `pdfium.dll` على Windows و`libpdfium.so` على Linux لرسم مصغّرات الصفحات ومعاينات PDF.
+
+**متطلبات Windows:** Windows 10 أو 11 (64-bit). لا يحتاج WebView2 ولا .NET ولا اتصالاً بالإنترنت.
+
+**متطلبات Linux:** توزيعة x86_64 بمعيار glibc 2.35 أو أحدث (مثل Ubuntu 22.04 فأحدث، Debian 12 فأحدث، Fedora 36 فأحدث)، وجلسة سطح مكتب X11 أو Wayland مع دعم OpenGL. لحوارات الملفات الأصلية يلزم XDG Desktop Portal (موجود عادة في GNOME وKDE وXFCE) والمكتبة `libdbus-1.so.3`؛ وإن لم تتوفر البوابة يمكن تثبيت `zenity` كبديل. لا يحتاج التطبيق إلى اتصال بالإنترنت.
 
 ## صور التطبيق
 
@@ -71,7 +87,7 @@ PDF-Toolkit-1.0.0/
 
 ## البناء من المصدر
 
-يتطلب Windows مع:
+**على Windows** يتطلب:
 
 - Rust stable (MSVC) و`rustup`
 - Visual Studio Build Tools 2022 مع «Desktop development with C++» (لأداة `rc.exe` التي تدمج الأيقونة)
@@ -82,7 +98,19 @@ cargo build --release
 
 الناتج: `target\release\pdf-toolkit.exe`.
 
-للتشغيل من مجلد البناء استخدم `pdf-toolkit.exe` مع مجلد `pdfium` بجانبه (كما في الحزمة)، أو شغّله من جذر المستودع حيث يوجد `resources\pdfium`.
+**على Linux (Ubuntu/Debian)** يتطلب Rust stable ومكتبات التطوير:
+
+```bash
+sudo apt-get install -y build-essential pkg-config \
+  libfontconfig1-dev libfreetype-dev libgl1-mesa-dev libegl1-mesa-dev \
+  libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev \
+  libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxcb1-dev libdbus-1-dev
+cargo build --release
+```
+
+الناتج: `target/release/pdf-toolkit`. ملف `.github/workflows/linux.yml` يبني ويختبر الحزمة على `ubuntu-22.04` ويجهّز `PDF-Toolkit-1.0.0-linux-x64.tar.gz` (مع إمكانية إرفاقها بإصدار GitHub).
+
+للتشغيل من مجلد البناء استخدم الملف التنفيذي مع مجلد `pdfium` بجانبه (كما في الحزمة)، أو شغّله من جذر المستودع حيث يوجد `resources/pdfium` (ويندوز) أو `resources/pdfium-linux-x64` (لينكس).
 
 ### الاختبارات
 
@@ -99,7 +127,10 @@ src/                    تطبيق Freya الأصلي (Rust + Skia)
 crates/pdf-core/        منطق PDF: الدمج، التقسيم، الضغط، الصور، الصفحات، الفحص
 crates/pdf-preview/     مصغّرات الصفحات عبر PDFium
 assets/                 خطوط Cairo وNoto Sans Math وتراخيصها
-resources/pdfium/       مكتبة PDFium 64-bit وتراخيصها (BSD-3-Clause)
+resources/pdfium/       مكتبة PDFium 64-bit لويندوز وتراخيصها (BSD-3-Clause)
+resources/pdfium-linux-x64/ مكتبة PDFium 64-bit للينكس وتراخيصها (BSD-3-Clause)
+packaging/              ملفات README المضمّنة في الحزم
+.github/workflows/      بناء واختبار Linux ورفع الحزمة
 icons/                  أيقونة التطبيق
 screenshots/            صور صفحة الإصدار
 ```
@@ -118,7 +149,7 @@ screenshots/            صور صفحة الإصدار
 
 ## English
 
-**PDF Toolkit** is a fast offline Windows desktop app for everyday PDF work, built with Rust, Freya, Skia, and PDFium. The interface is Arabic (RTL) by default with English one click away.
+**PDF Toolkit** is a fast offline desktop app for Windows and Linux for everyday PDF work, built with Rust, Freya, Skia, and PDFium. The interface is Arabic (RTL) by default with English one click away.
 
 ![PDF Toolkit - Merge screen](screenshots/02-merge-en.png)
 
@@ -138,25 +169,41 @@ screenshots/            صور صفحة الإصدار
 - No network code, no telemetry, no analytics, no update checks, no remote assets.
 - Original files are never modified. Every output goes to a same-folder temp file and is renamed atomically to a unique name (`name_1.pdf`, ...).
 - Arabic file names and spaces are supported.
-- Preferences are stored locally under `%APPDATA%\PDF Toolkit\native\settings.txt`.
+- Preferences are stored locally under `%APPDATA%\PDF Toolkit\native\settings.txt` on Windows and `$XDG_CONFIG_HOME/PDF Toolkit/native/settings.txt` on Linux (`~/.config/PDF Toolkit/native/settings.txt` by default).
 
 ### Download
 
 1. Open the [latest release](https://github.com/ahhmeddo-o/pdf/releases/latest).
-2. Download `PDF-Toolkit-1.0.0-windows-x64.zip`.
-3. Extract it anywhere and run `pdf-toolkit.exe` (keep the `pdfium` folder next to it).
+2. Download the package for your system:
+   - **Windows 10/11 (64-bit):** `PDF-Toolkit-1.0.0-windows-x64.zip` - extract it and run `pdf-toolkit.exe`.
+   - **Linux (x86_64):** `PDF-Toolkit-1.0.0-linux-x64.tar.gz` - extract it and run `./pdf-toolkit`.
+3. Keep the `pdfium` folder next to the executable (`pdfium.dll` on Windows, `libpdfium.so` on Linux).
 
-**Requirements:** Windows 10 or 11, 64-bit. No installer, no WebView2, no .NET, no internet connection.
+**Windows requirements:** Windows 10 or 11, 64-bit. No installer, no WebView2, no .NET, no internet connection.
+
+**Linux requirements:** x86_64 with glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+, and compatible distributions) and an X11 or Wayland desktop session with OpenGL support. Native file dialogs need an XDG Desktop Portal backend (standard on GNOME, KDE, and XFCE) and `libdbus-1.so.3`; if the portal is unavailable, install `zenity` as a fallback. No internet connection is required.
 
 ### Build from source
 
-Prerequisites: Rust stable (MSVC) and Visual Studio Build Tools 2022 with Desktop development with C++.
+**Windows:** Rust stable (MSVC) and Visual Studio Build Tools 2022 with Desktop development with C++.
 
 ```powershell
 cargo build --release
 ```
 
 The binary is written to `target\release\pdf-toolkit.exe`.
+
+**Linux (Ubuntu/Debian):** Rust stable and the development libraries:
+
+```bash
+sudo apt-get install -y build-essential pkg-config \
+  libfontconfig1-dev libfreetype-dev libgl1-mesa-dev libegl1-mesa-dev \
+  libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev \
+  libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxcb1-dev libdbus-1-dev
+cargo build --release
+```
+
+The binary is written to `target/release/pdf-toolkit`. The `.github/workflows/linux.yml` workflow builds and tests on `ubuntu-22.04`, packages `PDF-Toolkit-1.0.0-linux-x64.tar.gz`, and can attach it to a GitHub release when dispatched with a release tag.
 
 ### License
 

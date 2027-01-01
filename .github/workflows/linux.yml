@@ -1,0 +1,105 @@
+name: Linux
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing GitHub release tag to attach the Linux package to (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  PACKAGE_NAME: PDF-Toolkit-1.0.0-linux-x64
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libfontconfig1-dev libfreetype-dev \
+            libgl1-mesa-dev libegl1-mesa-dev \
+            libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxcb1-dev \
+            libdbus-1-dev \
+            xvfb xauth libgl1-mesa-dri mesa-utils x11-utils
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Format check
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test workspace
+        run: cargo test --workspace
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Smoke test GUI under Xvfb
+        run: |
+          set +e
+          timeout 15s xvfb-run -a -s "-screen 0 1280x800x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 ./target/release/pdf-toolkit \
+            > "$RUNNER_TEMP/pdf-toolkit-smoke.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/pdf-toolkit-smoke.log"
+          if [ "$status" -eq 124 ]; then
+            echo "GUI stayed open for 15 seconds under Xvfb."
+          elif [ "$status" -eq 0 ]; then
+            echo "GUI exited immediately without staying open."
+            exit 1
+          else
+            echo "GUI smoke test failed with status $status."
+            exit "$status"
+          fi
+
+      - name: Package Linux tarball
+        run: |
+          set -euo pipefail
+          stage="dist/$PACKAGE_NAME"
+          rm -rf "$stage" "dist/$PACKAGE_NAME.tar.gz" "dist/$PACKAGE_NAME.tar.gz.sha256"
+          mkdir -p "$stage/pdfium"
+          install -m 0755 target/release/pdf-toolkit "$stage/pdf-toolkit"
+          install -m 0644 resources/pdfium-linux-x64/libpdfium.so "$stage/pdfium/libpdfium.so"
+          install -m 0644 packaging/README-linux.txt "$stage/README.txt"
+          install -m 0644 LICENSE "$stage/LICENSE"
+          install -m 0644 THIRD_PARTY_LICENSES "$stage/THIRD_PARTY_LICENSES.txt"
+          tar -C dist -czf "dist/$PACKAGE_NAME.tar.gz" "$PACKAGE_NAME"
+          (cd dist && sha256sum "$PACKAGE_NAME.tar.gz" | tee "$PACKAGE_NAME.tar.gz.sha256")
+          tar -tzvf "dist/$PACKAGE_NAME.tar.gz"
+
+      - name: Upload Linux package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-Toolkit-1.0.0-linux-x64
+          path: |
+            dist/PDF-Toolkit-1.0.0-linux-x64.tar.gz
+            dist/PDF-Toolkit-1.0.0-linux-x64.tar.gz.sha256
+          if-no-files-found: error
+
+      - name: Attach Linux package to release
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: gh release upload "$RELEASE_TAG" "dist/$PACKAGE_NAME.tar.gz" --clobber

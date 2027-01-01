@@ -37,15 +37,16 @@ const MAX_DECODED_THUMBS: usize = 240;
 
 static ENGINE: OnceLock<Result<PdfiumEngine, String>> = OnceLock::new();
 
-/// Folders that may hold the bundled `pdfium.dll`, most specific first:
-/// the source tree next to this crate, then beside the executable.
+/// Folders that may hold the bundled PDFium library (`pdfium.dll` on Windows,
+/// `libpdfium.so` on Linux), most specific first: the source tree next to this
+/// crate, then beside the executable.
 fn library_candidates() -> Vec<PathBuf> {
     let mut candidates: Vec<PathBuf> = Vec::new();
-    candidates.push(
-        Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("resources")
-            .join("pdfium"),
-    );
+    let resources = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources");
+    if cfg!(target_os = "linux") {
+        candidates.push(resources.join("pdfium-linux-x64"));
+    }
+    candidates.push(resources.join("pdfium"));
     if let Ok(exe) = std::env::current_exe() {
         if let Some(exe_dir) = exe.parent() {
             candidates.push(exe_dir.join("pdfium"));
@@ -85,7 +86,7 @@ fn engine() -> Result<&'static PdfiumEngine, String> {
 }
 
 /// True when the bundled engine loaded; checked before drawing the grid so
-/// a missing DLL shows a clear notice instead of a wall of failed cards.
+/// a missing library shows a clear notice instead of a wall of failed cards.
 pub fn engine_available() -> bool {
     engine().is_ok()
 }
@@ -1297,8 +1298,8 @@ mod tests {
 
     #[test]
     fn bundled_engine_is_available_for_thumbnails() {
-        // Wherever the repository's bundled PDFium DLL can be found, the
-        // engine must load it; missing DLLs degrade to a notice, not a crash.
+        // Wherever the repository's bundled PDFium library can be found, the
+        // engine must load it; missing libraries degrade to a notice, not a crash.
         let dll_names = ["pdfium.dll", "libpdfium.so", "libpdfium.dylib"];
         let present = library_candidates()
             .iter()

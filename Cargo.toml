@@ -1,4 +1,4 @@
-# PDF Toolkit - native Windows desktop app built with Freya (Skia) and Rust.
+# PDF Toolkit - native desktop app for Windows and Linux built with Freya (Skia) and Rust.
 # Everything runs locally and offline; no network dependency is enabled.
 [workspace]
 resolver = "2"
@@ -43,7 +43,8 @@ freya = { version = "0.5.4", default-features = false, features = [
     # crate. Adds no network capability.
     "engine",
 ] }
-# MIT. Native Windows open-file dialog for the "Add files" button.
+# MIT. Native open-file dialog for the "Add files" button. Windows uses the
+# built-in COM dialog; Linux selects the portal backend in the target table below.
 rfd = { version = "0.18", default-features = false }
 # Read-only dependency used to inspect PDFs (page counts, protection, errors).
 pdf-core = { path = "crates/pdf-core" }
@@ -69,9 +70,14 @@ unicode-bidi = "0.3.18"
 # presentation forms before shaping. Pure Unicode tables, no I/O.
 unicode-normalization = "0.1.26"
 
+# MIT. Linux needs an explicit rfd backend; XDG Desktop Portal uses libdbus at
+# runtime (with zenity fallback) and avoids a GTK build dependency. No network.
+[target.'cfg(target_os = "linux")'.dependencies]
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+
 # Build-time only: embeds the app icon and Windows version metadata into the
 # executable. MIT licensed; not linked into the app and adds no network code.
-[build-dependencies]
+[target.'cfg(target_os = "windows")'.build-dependencies]
 winresource = { version = "0.1.34", default-features = false }
 
 [profile.release]

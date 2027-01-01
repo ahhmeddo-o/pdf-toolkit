@@ -151,12 +151,14 @@ pub(crate) fn has_pdf_ext(path: &Path) -> bool {
         .is_some_and(|ext| ext.eq_ignore_ascii_case("pdf"))
 }
 
-fn path_key(path: &Path) -> String {
-    let raw = path.to_string_lossy().replace('/', "\\");
+/// Comparison key for deduplicating picked files. Windows paths are
+/// case-insensitive and accept either separator; Linux paths are not.
+pub(crate) fn path_key(path: &Path) -> String {
+    let raw = path.to_string_lossy();
     if cfg!(windows) {
-        raw.to_lowercase()
+        raw.replace('/', "\\").to_lowercase()
     } else {
-        raw
+        raw.into_owned()
     }
 }
 

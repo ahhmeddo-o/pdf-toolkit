@@ -1,9 +1,10 @@
 # AGENTS.md: PDF Toolkit
 
-Native offline Windows desktop app for PDF tools: merge, split, compress, images
-to PDF, scan enhancement, extract / rotate / delete pages, and LaTeX to PDF.
-Built with Rust, Freya (Skia), and PDFium. The default UI language is Arabic
-(RTL), with English as a second language. No webview and no HTML/CSS/JS UI.
+Native offline Windows and Linux desktop app for PDF tools: merge, split,
+compress, images to PDF, scan enhancement, extract / rotate / delete pages, and
+LaTeX to PDF. Built with Rust, Freya (Skia), and PDFium. The default UI language
+is Arabic (RTL), with English as a second language. No webview and no
+HTML/CSS/JS UI.
 
 ## 1. Non-negotiable rules
 
@@ -47,7 +48,10 @@ pdf-toolkit/
 │   ├── pdf-core/              # ALL PDF business logic. Zero UI dependencies.
 │   └── pdf-preview/           # PDFium engine + render cache
 ├── assets/                    # bundled Cairo and Noto Sans Math fonts + OFL
-├── resources/pdfium/          # 64-bit pdfium.dll, license, third-party licenses
+├── resources/pdfium/          # 64-bit Windows pdfium.dll, license, notices
+├── resources/pdfium-linux-x64/ # 64-bit Linux libpdfium.so, license, notices
+├── packaging/                 # per-platform README files included in packages
+├── .github/workflows/         # Linux CI build, checks, and packaging
 ├── icons/                     # app icon (PNG/ICO) embedded in exe/window
 ├── screenshots/               # README/release screenshots
 └── dist/                      # local release staging/zip (gitignored)
@@ -56,8 +60,10 @@ pdf-toolkit/
 - **pdf-core** does the PDF work. It never imports Freya/app UI and never
   prints to the console. It reports progress through callbacks.
 - **pdf-preview** owns PDFium loading, rendering, and thumbnail caching. PDFium
-  is resolved from `resources/pdfium`, `pdfium/` next to the executable, or an
-  ancestor folder; the release ZIP ships `pdfium/pdfium.dll` beside the exe.
+  is resolved from `resources/pdfium` (Windows) or `resources/pdfium-linux-x64`
+  (Linux) during development, `pdfium/` next to the executable at runtime, or an
+  ancestor `resources/pdfium` folder; the Windows ZIP ships `pdfium/pdfium.dll`
+  beside the exe and the Linux tarball ships `pdfium/libpdfium.so`.
 - **src/** is the Freya/Skia app. Screens validate input, run operations on
   background threads, stream progress to UI state, and map error codes. No
   business logic in screens.
@@ -134,7 +140,7 @@ pdf-toolkit/
 
 ## 6. Security and runtime
 
-- Files reach the app only as paths chosen through Windows file/folder dialogs
+- Files reach the app only as paths chosen through native file/folder dialogs
   or drag and drop.
 - No shell execution, no arbitrary filesystem capabilities, no network
   capabilities, no update mechanism.
@@ -144,7 +150,9 @@ pdf-toolkit/
 - Never run the same job concurrently on one screen; ignore/disable duplicate
   starts and always release cancellation state when done.
 - The app is portable: no installer, no registry writes, no admin rights.
-  Preferences live only in `%APPDATA%\PDF Toolkit\native\settings.txt`.
+  Preferences live only in `%APPDATA%\PDF Toolkit\native\settings.txt` on Windows
+  and `$XDG_CONFIG_HOME/PDF Toolkit/native/settings.txt` (usually
+  `~/.config/PDF Toolkit/native/settings.txt`) on Linux.
 
 ## 7. Product behavior to preserve
 

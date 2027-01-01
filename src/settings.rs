@@ -24,7 +24,7 @@ pub enum ThemeChoice {
 
 impl ThemeChoice {
     /// Resolves the theme the same way the UI does: explicit light/dark, or
-    /// follow the Windows app theme setting (light fallback).
+    /// follow the operating system app theme setting (light fallback).
     pub fn resolve_dark(self) -> bool {
         match self {
             ThemeChoice::Light => false,
@@ -46,6 +46,7 @@ fn system_prefers_dark() -> bool {
 
 /// Parses the line `AppsUseLightTheme    REG_DWORD    0x1` printed by
 /// `reg query`. Kept pure so the Windows lookup can be tested on any host.
+#[cfg(any(windows, test))]
 pub fn parse_apps_use_light_theme(output: &str) -> Option<bool> {
     for line in output.lines() {
         let mut parts = line.split_whitespace();
@@ -87,7 +88,44 @@ fn read_apps_use_light_theme() -> Option<bool> {
     parse_apps_use_light_theme(&String::from_utf8_lossy(&output.stdout))
 }
 
-#[cfg(not(windows))]
+/// Parses `gsettings get org.gnome.desktop.interface color-scheme` output.
+/// Returns `Some(true)` for a light preference and `Some(false)` for dark.
+#[cfg(any(target_os = "linux", test))]
+pub fn parse_gnome_color_scheme(output: &str) -> Option<bool> {
+    let value = output.trim().trim_matches('\'').trim_matches('"');
+    match value {
+        "prefer-dark" => Some(false),
+        "prefer-light" => Some(true),
+        _ => None,
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn read_apps_use_light_theme() -> Option<bool> {
+    use std::process::Command;
+
+    // GNOME / freedesktop color-scheme preference. Other desktops may not
+    // provide it, so fall back to GTK_THEME and finally the light default.
+    if let Ok(output) = Command::new("gsettings")
+        .args(["get", "org.gnome.desktop.interface", "color-scheme"])
+        .output()
+    {
+        if output.status.success() {
+            if let Some(light) = parse_gnome_color_scheme(&String::from_utf8_lossy(&output.stdout))
+            {
+                return Some(light);
+            }
+        }
+    }
+    let gtk_theme = std::env::var("GTK_THEME").ok()?;
+    if gtk_theme.to_ascii_lowercase().contains("dark") {
+        Some(false)
+    } else {
+        None
+    }
+}
+
+#[cfg(not(any(windows, target_os = "linux")))]
 fn read_apps_use_light_theme() -> Option<bool> {
     None
 }
@@ -384,6 +422,14 @@ mod tests {
     }
 
     #[test]
+    fn gnome_color_scheme_parser_reads_light_and_dark_values() {
+        assert_eq!(parse_gnome_color_scheme("'prefer-dark'\n"), Some(false));
+        assert_eq!(parse_gnome_color_scheme("'prefer-light'\n"), Some(true));
+        assert_eq!(parse_gnome_color_scheme("'default'\n"), None);
+        assert_eq!(parse_gnome_color_scheme("garbage"), None);
+    }
+
+    #[test]
     fn settings_and_about_strings_are_localized() {
         assert_eq!(Lang::Ar.settings().nav, "الإعدادات");
         assert_eq!(Lang::En.settings().nav, "Settings");
@@ -395,6 +441,8 @@ mod tests {
         assert!(Lang::En.settings().licenses_text.contains("PDFium"));
         assert!(Lang::En.settings().licenses_text.contains("BSD-3-Clause"));
         assert!(Lang::Ar.settings().licenses_text.contains("BSD-3-Clause"));
+        assert!(Lang::En.settings().licenses_text.contains("libpdfium.so"));
+        assert!(Lang::Ar.settings().licenses_text.contains("libpdfium.so"));
         assert!(Lang::Ar.settings().licenses_desc.contains("pdf-preview"));
         assert!(Lang::Ar.settings().licenses_desc.contains("Cairo"));
         assert!(Lang::Ar.settings().licenses_desc.contains("Noto Sans Math"));

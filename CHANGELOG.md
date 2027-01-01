@@ -4,9 +4,9 @@ All notable changes to PDF Toolkit are documented in this file.
 
 ## [1.0.0] - 2027-01-01
 
-First public release of the native Windows desktop application. Built with Rust,
-Freya (Skia), and PDFium; fully offline; Arabic RTL first with English one click
-away.
+First public release of the native desktop application for Windows and Linux.
+Built with Rust, Freya (Skia), and PDFium; fully offline; Arabic RTL first with
+English one click away.
 
 ### Added
 
@@ -35,5 +35,13 @@ away.
   version metadata.
 - **Portable Windows x64 package** with `pdf-toolkit.exe`, `pdfium/pdfium.dll`,
   and license files.
+- **Portable Linux x64 package** with `pdf-toolkit`, `pdfium/libpdfium.so`, and
+  license files; uses XDG Desktop Portal (with zenity fallback) for native file
+  dialogs, stores preferences under `$XDG_CONFIG_HOME`, follows GNOME's color
+  scheme for the system theme when available, and renders previews with the
+  bundled `libpdfium.so`.
+- **Linux CI workflow** on `ubuntu-22.04` with formatting, clippy, workspace
+  tests (including live PDFium rendering), release build, Xvfb startup smoke
+  test, packaging, and optional release attachment.
 - **Documentation**: bilingual README, release notes, license, and third-party
   notices.

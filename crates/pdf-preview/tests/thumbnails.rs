@@ -136,18 +136,19 @@ fn password_protected_pdf() -> Result<Vec<u8>, Box<dyn Error>> {
 }
 
 fn library_dir() -> Option<PathBuf> {
-    let dir = std::env::var_os("PDFIUM_LIBRARY_DIR")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("..")
-                .join("..")
-                .join("resources")
-                .join("pdfium")
-        });
-    Pdfium::pdfium_platform_library_name_at_path(&dir)
-        .is_file()
-        .then_some(dir)
+    if let Some(dir) = std::env::var_os("PDFIUM_LIBRARY_DIR").map(PathBuf::from) {
+        return Pdfium::pdfium_platform_library_name_at_path(&dir)
+            .is_file()
+            .then_some(dir);
+    }
+    let resources = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("resources");
+    ["pdfium-linux-x64", "pdfium"]
+        .into_iter()
+        .map(|name| resources.join(name))
+        .find(|dir| Pdfium::pdfium_platform_library_name_at_path(dir).is_file())
 }
 
 fn expect_error<T>(
@@ -189,7 +190,8 @@ fn live_pdfium_renders_pages_caches_and_reports_file_errors() -> TestResult {
     let Some(library_dir) = library_dir() else {
         eprintln!(
             "skipping live PDFium test: library not found; set PDFIUM_LIBRARY_DIR \
-             or place pdfium.dll in resources/pdfium"
+             or place the PDFium library in resources/pdfium (Windows) or \
+             resources/pdfium-linux-x64 (Linux)"
         );
         return Ok(());
     };

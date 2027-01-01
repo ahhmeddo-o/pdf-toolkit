@@ -241,10 +241,6 @@ fn extension_label(path: &Path) -> String {
         .unwrap_or_default()
 }
 
-fn duplicate_key(path: &Path) -> String {
-    path.to_string_lossy().replace('/', "\\").to_lowercase()
-}
-
 fn file_name_of(path: &Path) -> String {
     path.file_name()
         .map(|name| name.to_string_lossy().into_owned())
@@ -299,14 +295,14 @@ fn add_paths(ctx: ImagesCtx, mut paths: Vec<PathBuf>) {
         .items
         .peek()
         .iter()
-        .map(|entry| duplicate_key(&entry.path))
+        .map(|entry| crate::path_key(&entry.path))
         .collect();
     let mut seen = existing;
     let mut duplicates = 0usize;
     let mut fresh: Vec<ImageEntry> = Vec::new();
     let mut next_id = ctx.next_id;
     for path in paths.drain(..) {
-        let key = duplicate_key(&path);
+        let key = crate::path_key(&path);
         if seen.contains(&key) {
             duplicates += 1;
             continue;

@@ -3,7 +3,9 @@
 //! `compressLevel`.
 //!
 //! The file is plain UTF-8 `key=value` text under the per-user config folder
-//! (`%APPDATA%\PDF Toolkit\native\settings.txt` on Windows).
+//! (`%APPDATA%\PDF Toolkit\native\settings.txt` on Windows,
+//! `$XDG_CONFIG_HOME` (default `~/.config`) `/PDF Toolkit/native/settings.txt`
+//! on Linux).
 //! Writes go to a temporary file in the same folder and are then renamed over
 //! the destination, so a crash never leaves a half-written settings file.
 
@@ -127,6 +129,11 @@ pub fn settings_dir() -> Option<PathBuf> {
     let base = std::env::var_os("APPDATA")
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("LOCALAPPDATA").map(PathBuf::from))
+        .or_else(|| {
+            std::env::var_os("XDG_CONFIG_HOME")
+                .filter(|value| !value.is_empty())
+                .map(PathBuf::from)
+        })
         .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config")))?;
     Some(base.join("PDF Toolkit").join("native"))
 }
