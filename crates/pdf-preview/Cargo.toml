@@ -1,0 +1,21 @@
+[package]
+name = "pdf-preview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Offline PDF page thumbnails rendered with PDFium"
+
+[lib]
+name = "pdf_preview"
+path = "src/lib.rs"
+
+[dependencies]
+image.workspace = true
+pdfium-render.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# Tests build small password-protected PDFs with lopdf; it is already a
+# workspace dependency used by pdf-core and is never linked into the app's
+# thumbnail path.
+lopdf.workspace = true

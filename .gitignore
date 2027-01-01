@@ -1,0 +1,11 @@
+# Rust build output
+/target
+**/*.rs.bk
+
+# Release packaging output
+/dist
+*.pdb
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,87 @@
+# PDF Toolkit - native Windows desktop app built with Freya (Skia) and Rust.
+# Everything runs locally and offline; no network dependency is enabled.
+[workspace]
+resolver = "2"
+members = ["crates/pdf-core", "crates/pdf-preview"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+flate2 = "1.1"
+image = { version = "0.25.10", default-features = false, features = ["bmp", "jpeg", "png", "tiff", "webp"] }
+lopdf = { version = "0.48.0", default-features = false, features = ["rayon"] }
+pdfium-render = { version = "0.9.8", default-features = false, features = ["pdfium_8179", "image_025", "thread_safe"] }
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+
+[package]
+name = "pdf-toolkit-native"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Offline PDF toolkit desktop app built with Freya and Rust"
+publish = false
+
+[[bin]]
+name = "pdf-toolkit"
+path = "src/main.rs"
+
+[dependencies]
+# MIT. Default features already exclude `remote-asset`; listing them
+# explicitly keeps any network-oriented feature off.
+freya = { version = "0.5.4", default-features = false, features = [
+    "winit",
+    "gpu",
+    "accessibility",
+    "platform-text-gamma",
+    # Re-exports `freya_engine` (already a transitive dependency) so the app
+    # can decode PDFium's JPEG thumbnails with Skia without adding another
+    # crate. Adds no network capability.
+    "engine",
+] }
+# MIT. Native Windows open-file dialog for the "Add files" button.
+rfd = { version = "0.18", default-features = false }
+# Read-only dependency used to inspect PDFs (page counts, protection, errors).
+pdf-core = { path = "crates/pdf-core" }
+# MIT, local workspace crate. Offline page thumbnails rendered by the bundled
+# PDFium library in resources/pdfium.
+pdf-preview = { path = "crates/pdf-preview" }
+# MIT OR Apache-2.0. Already compiled transitively by Freya for accessibility;
+# listed directly only to name the ARIA live/modal/selected node properties.
+accesskit = "0.25.1"
+# MIT OR Apache-2.0. Used by the offline image pipeline (decode, crop, filter,
+# encode). Only formats the app already supports are enabled; no network features.
+image = { workspace = true }
+# MIT. Already in the lockfile via pdf-core; writes the vector PDF produced by
+# the offline LaTeX engine. No network features enabled.
+lopdf = { workspace = true }
+# MIT OR Apache-2.0. Already in the lockfile via Freya; reads glyph metrics and
+# bounding boxes from the bundled fonts so math layout needs no system fonts.
+ttf-parser = "0.25.1"
+# MIT OR Apache-2.0. Already in the lockfile via Freya; reorders mixed Arabic /
+# Latin / math text with the Unicode Bidirectional Algorithm (UAX #9), offline.
+unicode-bidi = "0.3.18"
+# MIT OR Apache-2.0. Already in the lockfile via Freya; normalizes Arabic
+# presentation forms before shaping. Pure Unicode tables, no I/O.
+unicode-normalization = "0.1.26"
+
+# Build-time only: embeds the app icon and Windows version metadata into the
+# executable. MIT licensed; not linked into the app and adds no network code.
+[build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"
+
+# Unoptimized app code for quick local iteration; dependencies (Freya, image
+# codecs, lopdf, PDFium bindings) are still optimized so the dev app stays fast.
+[profile.dev.package."*"]
+opt-level = 2
