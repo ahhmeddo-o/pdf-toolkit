@@ -6,7 +6,7 @@
 
 ![PDF Toolkit - شاشة الدمج](screenshots/01-merge-ar.png)
 
-[English version](#english) · [تحميل Windows](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) · [تحميل Linux](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) · [أحدث إصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/latest) · [الترخيص](#الترخيص)
+[English version](#english) · [تحميل Windows (MSI)](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.msi) · [تحميل Linux (DEB)](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.deb) · [أحدث إصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/latest) · [الترخيص](#الترخيص)
 
 ## المزايا
 
@@ -31,14 +31,23 @@
 
 ## التحميل
 
-حمّل الحزمة المناسبة مباشرة من الإصدار `v1.0.0`:
+حمّل مباشرة من الإصدار `v1.0.0`:
 
-- **Windows 10/11 (64-bit):** [PDF-Toolkit-1.0.0-windows-x64.zip](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) — فك الضغط ثم شغّل `pdf-toolkit.exe`.
-- **Linux (x86_64):** [PDF-Toolkit-1.0.0-linux-x64.tar.gz](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) — فك الضغط ثم شغّل `./pdf-toolkit`.
+### Windows 10/11 (64-bit)
 
-أو افتح [صفحة الإصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0). أبقِ مجلد `pdfium` بجانب الملف التنفيذي.
+- **المثبّت (MSI):** [PDF-Toolkit-1.0.0-windows-x64.msi](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.msi) — ثبّت دون صلاحيات مسؤول، ثم شغّل التطبيق من قائمة ابدأ. أزل التثبيت من الإعدادات > التطبيقات.
+- **النسخة المحمولة (ZIP):** [PDF-Toolkit-1.0.0-windows-x64.zip](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) — فك الضغط ثم شغّل `pdf-toolkit.exe`.
 
-الحزم لا تحتاج تثبيتاً. تحتوي حزمة Windows على:
+### Linux (x86_64)
+
+- **Debian/Ubuntu (DEB):** [PDF-Toolkit-1.0.0-linux-x64.deb](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.deb) — `sudo apt install ./PDF-Toolkit-1.0.0-linux-x64.deb`
+- **Fedora/RHEL/openSUSE (RPM):** [PDF-Toolkit-1.0.0-linux-x64.rpm](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.rpm) — `sudo dnf install ./PDF-Toolkit-1.0.0-linux-x64.rpm` أو `sudo zypper install ./PDF-Toolkit-1.0.0-linux-x64.rpm`
+- **AppImage:** [PDF-Toolkit-1.0.0-linux-x64.AppImage](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.AppImage) — `chmod +x PDF-Toolkit-1.0.0-linux-x64.AppImage && ./PDF-Toolkit-1.0.0-linux-x64.AppImage`
+- **النسخة المحمولة (tar.gz):** [PDF-Toolkit-1.0.0-linux-x64.tar.gz](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) — فك الضغط ثم شغّل `./pdf-toolkit`.
+
+أو افتح [صفحة الإصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0). في النسخ المحمولة أبقِ مجلد `pdfium` بجانب الملف التنفيذي. المثبّتات تنشئ اختصارات وتُدرج التطبيق في قائمة التطبيقات، وتُبقي الإعدادات في مجلد الإعدادات المحلي.
+
+تحتوي الحزمة المحمولة على Windows على:
 
 ```text
 PDF-Toolkit-1.0.0/
@@ -50,7 +59,7 @@ PDF-Toolkit-1.0.0/
 └── THIRD_PARTY_LICENSES.txt
 ```
 
-وتحتوي حزمة Linux على:
+وتحتوي الحزمة المحمولة على Linux على:
 
 ```text
 PDF-Toolkit-1.0.0-linux-x64/
@@ -154,7 +163,7 @@ screenshots/            صور صفحة الإصدار
 
 ![PDF Toolkit - Merge screen](screenshots/02-merge-en.png)
 
-[Download Windows](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) · [Download Linux](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) · [Latest release](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0)
+[Download Windows (MSI)](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.msi) · [Download Linux (DEB)](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.deb) · [Latest release](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0)
 
 ### Features
 
@@ -176,14 +185,23 @@ screenshots/            صور صفحة الإصدار
 
 ### Download
 
-Download the package for your system directly from release `v1.0.0`:
+Download directly from release `v1.0.0`:
 
-- **Windows 10/11 (64-bit):** [PDF-Toolkit-1.0.0-windows-x64.zip](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) - extract it and run `pdf-toolkit.exe`.
-- **Linux (x86_64):** [PDF-Toolkit-1.0.0-linux-x64.tar.gz](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) - extract it and run `./pdf-toolkit`.
+**Windows 10/11 (64-bit)**
 
-Or open the [release page](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0). Keep the `pdfium` folder next to the executable (`pdfium.dll` on Windows, `libpdfium.so` on Linux).
+- **MSI installer:** [PDF-Toolkit-1.0.0-windows-x64.msi](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.msi) - installs per user without administrator rights and adds a Start Menu shortcut. Uninstall from Settings > Apps.
+- **Portable ZIP:** [PDF-Toolkit-1.0.0-windows-x64.zip](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) - extract it and run `pdf-toolkit.exe`.
 
-**Windows requirements:** Windows 10 or 11, 64-bit. No installer, no WebView2, no .NET, no internet connection.
+**Linux (x86_64)**
+
+- **Debian/Ubuntu (DEB):** [PDF-Toolkit-1.0.0-linux-x64.deb](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.deb) - `sudo apt install ./PDF-Toolkit-1.0.0-linux-x64.deb`
+- **Fedora/RHEL/openSUSE (RPM):** [PDF-Toolkit-1.0.0-linux-x64.rpm](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.rpm) - `sudo dnf install ./PDF-Toolkit-1.0.0-linux-x64.rpm` or `sudo zypper install ./PDF-Toolkit-1.0.0-linux-x64.rpm`
+- **AppImage:** [PDF-Toolkit-1.0.0-linux-x64.AppImage](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.AppImage) - `chmod +x PDF-Toolkit-1.0.0-linux-x64.AppImage && ./PDF-Toolkit-1.0.0-linux-x64.AppImage`
+- **Portable tarball:** [PDF-Toolkit-1.0.0-linux-x64.tar.gz](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) - extract it and run `./pdf-toolkit`.
+
+Or open the [release page](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0). Keep the `pdfium` folder next to the executable in the portable packages (`pdfium.dll` on Windows, `libpdfium.so` on Linux). Installers add the app to the system application menu and keep preferences in the local user settings folder.
+
+**Windows requirements:** Windows 10 or 11, 64-bit. No WebView2, no .NET, no internet connection. The MSI installer is per-user and does not require administrator rights.
 
 **Linux requirements:** x86_64 with glibc 2.35 or newer (Ubuntu 22.04+, Debian 12+, Fedora 36+, and compatible distributions) and an X11 or Wayland desktop session with OpenGL support. Native file dialogs need an XDG Desktop Portal backend (standard on GNOME, KDE, and XFCE) and `libdbus-1.so.3`; if the portal is unavailable, install `zenity` as a fallback. No internet connection is required.
 
@@ -207,7 +225,7 @@ sudo apt-get install -y build-essential pkg-config \
 cargo build --release
 ```
 
-The binary is written to `target/release/pdf-toolkit`. The `.github/workflows/linux.yml` workflow builds and tests on `ubuntu-22.04`, packages `PDF-Toolkit-1.0.0-linux-x64.tar.gz`, and can attach it to a GitHub release when dispatched with a release tag.
+The binary is written to `target/release/pdf-toolkit`. The `.github/workflows/linux.yml` workflow builds and tests on `ubuntu-22.04`, packages `PDF-Toolkit-1.0.0-linux-x64.tar.gz`, `.deb`, `.rpm`, and `.AppImage`, and can attach them to a GitHub release when dispatched with a release tag. The Windows MSI can be built from `packaging/windows/build-msi.ps1` with WiX Toolset 3.14.
 
 ### License
 

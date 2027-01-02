@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Toolkit
+Name[ar]=أداة PDF
+GenericName=PDF Toolkit
+GenericName[ar]=أداة PDF
+Comment=Offline PDF toolkit with Arabic RTL interface
+Comment[ar]=أداة PDF تعمل دون اتصال بواجهة عربية
+Exec=pdf-toolkit
+TryExec=pdf-toolkit
+Icon=pdf-toolkit
+Terminal=false
+Categories=Office;Graphics;Utility;
+StartupNotify=true

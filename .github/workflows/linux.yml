@@ -35,7 +35,8 @@ jobs:
             libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev \
             libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxcb1-dev \
             libdbus-1-dev \
-            xvfb xauth libgl1-mesa-dri mesa-utils x11-utils
+            xvfb xauth libgl1-mesa-dri mesa-utils x11-utils \
+            rpm squashfs-tools desktop-file-utils file
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -73,33 +74,94 @@ jobs:
             exit "$status"
           fi
 
-      - name: Package Linux tarball
+      - name: Fetch appimagetool for AppImage packaging
         run: |
           set -euo pipefail
-          stage="dist/$PACKAGE_NAME"
-          rm -rf "$stage" "dist/$PACKAGE_NAME.tar.gz" "dist/$PACKAGE_NAME.tar.gz.sha256"
-          mkdir -p "$stage/pdfium"
-          install -m 0755 target/release/pdf-toolkit "$stage/pdf-toolkit"
-          install -m 0644 resources/pdfium-linux-x64/libpdfium.so "$stage/pdfium/libpdfium.so"
-          install -m 0644 packaging/README-linux.txt "$stage/README.txt"
-          install -m 0644 LICENSE "$stage/LICENSE"
-          install -m 0644 THIRD_PARTY_LICENSES "$stage/THIRD_PARTY_LICENSES.txt"
-          tar -C dist -czf "dist/$PACKAGE_NAME.tar.gz" "$PACKAGE_NAME"
-          (cd dist && sha256sum "$PACKAGE_NAME.tar.gz" | tee "$PACKAGE_NAME.tar.gz.sha256")
-          tar -tzvf "dist/$PACKAGE_NAME.tar.gz"
+          tool="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
+          curl -fsSL -o "$tool" "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
+          echo "e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03  $tool" | sha256sum -c -
+          chmod +x "$tool"
 
-      - name: Upload Linux package artifact
+      - name: Build Linux packages
+        env:
+          APPIMAGETOOL: "${{ runner.temp }}/appimagetool-x86_64.AppImage"
+        run: bash packaging/linux/build-packages.sh
+
+      - name: Verify Linux packages
+        run: |
+          set -euo pipefail
+          pkg="PDF-Toolkit-1.0.0-linux-x64"
+          ls -lh dist/"$pkg".*
+          desktop-file-validate packaging/linux/pdf-toolkit.desktop
+          dpkg-deb -I "dist/$pkg.deb"
+          dpkg-deb -c "dist/$pkg.deb"
+          rpm -qip "dist/$pkg.rpm"
+          rpm -qlp "dist/$pkg.rpm"
+          rpm -qpR "dist/$pkg.rpm"
+
+          sudo apt-get install -y --no-install-recommends "./dist/$pkg.deb"
+          test -x /usr/bin/pdf-toolkit
+          test -f /usr/lib/pdf-toolkit/pdfium/libpdfium.so
+          dpkg -s pdf-toolkit | grep -E '^(Status|Version):'
+          set +e
+          timeout 15s xvfb-run -a -s "-screen 0 1280x800x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 pdf-toolkit \
+            > "$RUNNER_TEMP/pdf-toolkit-deb-smoke.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/pdf-toolkit-deb-smoke.log"
+          if [ "$status" -eq 124 ]; then
+            echo "Installed DEB GUI stayed open for 15 seconds under Xvfb."
+          elif [ "$status" -eq 0 ]; then
+            echo "Installed DEB GUI exited immediately."
+            exit 1
+          else
+            echo "Installed DEB GUI smoke test failed with status $status."
+            exit "$status"
+          fi
+          sudo apt-get remove -y pdf-toolkit
+
+          set +e
+          timeout 20s xvfb-run -a -s "-screen 0 1280x800x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 "./dist/$pkg.AppImage" --appimage-extract-and-run \
+            > "$RUNNER_TEMP/pdf-toolkit-appimage-smoke.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/pdf-toolkit-appimage-smoke.log"
+          if [ "$status" -eq 124 ]; then
+            echo "AppImage GUI stayed open for 20 seconds under Xvfb."
+          elif [ "$status" -eq 0 ]; then
+            echo "AppImage GUI exited immediately."
+            exit 1
+          else
+            echo "AppImage GUI smoke test failed with status $status."
+            exit "$status"
+          fi
+
+      - name: Upload Linux packages artifact
         uses: actions/upload-artifact@v4
         with:
           name: PDF-Toolkit-1.0.0-linux-x64
           path: |
             dist/PDF-Toolkit-1.0.0-linux-x64.tar.gz
             dist/PDF-Toolkit-1.0.0-linux-x64.tar.gz.sha256
+            dist/PDF-Toolkit-1.0.0-linux-x64.deb
+            dist/PDF-Toolkit-1.0.0-linux-x64.deb.sha256
+            dist/PDF-Toolkit-1.0.0-linux-x64.rpm
+            dist/PDF-Toolkit-1.0.0-linux-x64.rpm.sha256
+            dist/PDF-Toolkit-1.0.0-linux-x64.AppImage
+            dist/PDF-Toolkit-1.0.0-linux-x64.AppImage.sha256
           if-no-files-found: error
 
-      - name: Attach Linux package to release
+      - name: Attach Linux packages to release
         if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
-        run: gh release upload "$RELEASE_TAG" "dist/$PACKAGE_NAME.tar.gz" --clobber
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            "dist/$PACKAGE_NAME.tar.gz" \
+            "dist/$PACKAGE_NAME.deb" \
+            "dist/$PACKAGE_NAME.rpm" \
+            "dist/$PACKAGE_NAME.AppImage" \
+            --clobber
