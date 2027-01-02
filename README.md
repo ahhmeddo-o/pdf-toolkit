@@ -6,7 +6,7 @@
 
 ![PDF Toolkit - شاشة الدمج](screenshots/01-merge-ar.png)
 
-[English version](#english) · [أحدث إصدار](https://github.com/ahhmeddo-o/pdf/releases/latest) · [الترخيص](#الترخيص)
+[English version](#english) · [أحدث إصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/latest) · [الترخيص](#الترخيص)
 
 ## المزايا
 
@@ -31,11 +31,12 @@
 
 ## التحميل
 
-1. افتح [أحدث إصدار](https://github.com/ahhmeddo-o/pdf/releases/latest).
-2. اختر الحزمة المناسبة لنظامك:
-   - **Windows 10/11 (64-bit):** `PDF-Toolkit-1.0.0-windows-x64.zip` — فك الضغط ثم شغّل `pdf-toolkit.exe`.
-   - **Linux (x86_64):** `PDF-Toolkit-1.0.0-linux-x64.tar.gz` — فك الضغط ثم شغّل `./pdf-toolkit`.
-3. أبقِ مجلد `pdfium` بجانب الملف التنفيذي.
+حمّل الحزمة المناسبة مباشرة من الإصدار `v1.0.0`:
+
+- **Windows 10/11 (64-bit):** [PDF-Toolkit-1.0.0-windows-x64.zip](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) — فك الضغط ثم شغّل `pdf-toolkit.exe`.
+- **Linux (x86_64):** [PDF-Toolkit-1.0.0-linux-x64.tar.gz](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) — فك الضغط ثم شغّل `./pdf-toolkit`.
+
+أو افتح [صفحة الإصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0). أبقِ مجلد `pdfium` بجانب الملف التنفيذي.
 
 الحزم لا تحتاج تثبيتاً. تحتوي حزمة Windows على:
 
@@ -173,11 +174,12 @@ screenshots/            صور صفحة الإصدار
 
 ### Download
 
-1. Open the [latest release](https://github.com/ahhmeddo-o/pdf/releases/latest).
-2. Download the package for your system:
-   - **Windows 10/11 (64-bit):** `PDF-Toolkit-1.0.0-windows-x64.zip` - extract it and run `pdf-toolkit.exe`.
-   - **Linux (x86_64):** `PDF-Toolkit-1.0.0-linux-x64.tar.gz` - extract it and run `./pdf-toolkit`.
-3. Keep the `pdfium` folder next to the executable (`pdfium.dll` on Windows, `libpdfium.so` on Linux).
+Download the package for your system directly from release `v1.0.0`:
+
+- **Windows 10/11 (64-bit):** [PDF-Toolkit-1.0.0-windows-x64.zip](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) - extract it and run `pdf-toolkit.exe`.
+- **Linux (x86_64):** [PDF-Toolkit-1.0.0-linux-x64.tar.gz](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) - extract it and run `./pdf-toolkit`.
+
+Or open the [release page](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0). Keep the `pdfium` folder next to the executable (`pdfium.dll` on Windows, `libpdfium.so` on Linux).
 
 **Windows requirements:** Windows 10 or 11, 64-bit. No installer, no WebView2, no .NET, no internet connection.
 
