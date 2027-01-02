@@ -6,7 +6,7 @@
 
 ![PDF Toolkit - شاشة الدمج](screenshots/01-merge-ar.png)
 
-[English version](#english) · [أحدث إصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/latest) · [الترخيص](#الترخيص)
+[English version](#english) · [تحميل Windows](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) · [تحميل Linux](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) · [أحدث إصدار](https://github.com/ahhmeddo-o/pdf-toolkit/releases/latest) · [الترخيص](#الترخيص)
 
 ## المزايا
 
@@ -153,6 +153,8 @@ screenshots/            صور صفحة الإصدار
 **PDF Toolkit** is a fast offline desktop app for Windows and Linux for everyday PDF work, built with Rust, Freya, Skia, and PDFium. The interface is Arabic (RTL) by default with English one click away.
 
 ![PDF Toolkit - Merge screen](screenshots/02-merge-en.png)
+
+[Download Windows](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-windows-x64.zip) · [Download Linux](https://github.com/ahhmeddo-o/pdf-toolkit/releases/download/v1.0.0/PDF-Toolkit-1.0.0-linux-x64.tar.gz) · [Latest release](https://github.com/ahhmeddo-o/pdf-toolkit/releases/tag/v1.0.0)
 
 ### Features
 
