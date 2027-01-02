@@ -82,7 +82,7 @@ rm -rf "$deb_root"
 
 # RPM package. Dependency names follow RPM's soname provides so the package
 # works on Fedora, RHEL-compatible, and openSUSE desktops.
-rpm_top="$DIST/.rpmbuild"
+rpm_top="$(pwd)/$DIST/.rpmbuild"
 rm -rf "$rpm_top"
 mkdir -p "$rpm_top/BUILD" "$rpm_top/RPMS" "$rpm_top/SOURCES" \
     "$rpm_top/SPECS" "$rpm_top/SRPMS"
@@ -153,7 +153,7 @@ rm -rf "$rpm_top"
 
 # AppImage. Run through an extracted appimagetool when given an AppImage so
 # FUSE is not needed on build machines.
-appdir="$DIST/.PDF-Toolkit.AppDir"
+appdir="$(pwd)/$DIST/.PDF-Toolkit.AppDir"
 rm -rf "$appdir"
 stage_root "$appdir"
 install -Dm0644 packaging/linux/pdf-toolkit.desktop "$appdir/pdf-toolkit.desktop"
@@ -165,7 +165,7 @@ exec "$HERE/usr/lib/pdf-toolkit/pdf-toolkit" "$@"
 EOF
 chmod 0755 "$appdir/AppRun"
 
-appimage_out="$DIST/$PKG_BASE.AppImage"
+appimage_out="$(pwd)/$DIST/$PKG_BASE.AppImage"
 if [[ "$APPIMAGETOOL" == *.AppImage ]]; then
     chmod +x "$APPIMAGETOOL"
     appimagetool_abs="$(realpath "$APPIMAGETOOL")"

@@ -10,19 +10,34 @@ English one click away. Built with Rust, Freya (Skia), and PDFium.
 Quick start / البدء السريع
 --------------------------
 
+DEB/RPM package: launch PDF Toolkit from the application menu or run
+pdf-toolkit.
+
+AppImage: make it executable and run it:
+  chmod +x PDF-Toolkit-1.0.0-linux-x64.AppImage
+  ./PDF-Toolkit-1.0.0-linux-x64.AppImage
+
+Portable tarball:
 1. Extract the whole archive in any folder.
 2. Run ./pdf-toolkit (or double-click it in your file manager).
 3. Keep the pdfium folder next to pdf-toolkit. Without pdfium/libpdfium.so,
    page thumbnails and previews are unavailable.
 
-1. فك ضغط الأرشيف كاملاً في أي مجلد.
-2. شغّل ./pdf-toolkit (أو انقر عليه نقراً مزدوجاً في مدير الملفات).
-3. أبقِ مجلد pdfium بجانب pdf-toolkit. بدون pdfium/libpdfium.so لن تعمل
+حزمة DEB/RPM: شغّل PDF Toolkit من قائمة التطبيقات أو نفّذ pdf-toolkit.
+
+ملف AppImage: اجعله قابلاً للتنفيذ ثم شغّله:
+  chmod +x PDF-Toolkit-1.0.0-linux-x64.AppImage
+  ./PDF-Toolkit-1.0.0-linux-x64.AppImage
+
+النسخة المحمولة tar.gz:
+١. فك ضغط الأرشيف كاملاً في أي مجلد.
+٢. شغّل ./pdf-toolkit (أو انقر عليه نقراً مزدوجاً في مدير الملفات).
+٣. أبقِ مجلد pdfium بجانب pdf-toolkit. بدون pdfium/libpdfium.so لن تعمل
    مصغّرات الصفحات والمعاينات.
 
-No installer is needed and no internet connection is required.
+No internet connection is required.
 
-لا يحتاج البرنامج إلى تثبيت ولا إلى اتصال بالإنترنت.
+لا يحتاج البرنامج إلى اتصال بالإنترنت.
 
 Requirements / المتطلبات
 ------------------------
