@@ -33,15 +33,19 @@ English one click away.
   remote assets.
 - **Custom application icon** embedded in the executable and window, and Windows
   version metadata.
-- **Portable Windows x64 package** with `pdf-toolkit.exe`, `pdfium/pdfium.dll`,
-  and license files.
-- **Portable Linux x64 package** with `pdf-toolkit`, `pdfium/libpdfium.so`, and
-  license files; uses XDG Desktop Portal (with zenity fallback) for native file
-  dialogs, stores preferences under `$XDG_CONFIG_HOME`, follows GNOME's color
-  scheme for the system theme when available, and renders previews with the
-  bundled `libpdfium.so`.
+- **Windows x64 packages**: a per-user MSI installer (no administrator rights,
+  Start Menu shortcut, uninstall from Settings) and a portable ZIP with
+  `pdf-toolkit.exe`, `pdfium/pdfium.dll`, and license files.
+- **Linux x64 packages**: DEB (Debian/Ubuntu), RPM (Fedora/RHEL/openSUSE), and
+  AppImage installers alongside a portable tarball with `pdf-toolkit`,
+  `pdfium/libpdfium.so`, and license files. The DEB and RPM add a desktop entry,
+  icons, and a `/usr/bin/pdf-toolkit` launcher. The app uses XDG Desktop Portal
+  (with zenity fallback) for native file dialogs, stores preferences under
+  `$XDG_CONFIG_HOME`, follows GNOME's color scheme for the system theme when
+  available, and renders previews with the bundled `libpdfium.so`.
 - **Linux CI workflow** on `ubuntu-22.04` with formatting, clippy, workspace
   tests (including live PDFium rendering), release build, Xvfb startup smoke
-  test, packaging, and optional release attachment.
+  test, packaging of tarball/DEB/RPM/AppImage, package verification, and
+  optional release attachment.
 - **Documentation**: bilingual README, release notes, license, and third-party
   notices.
